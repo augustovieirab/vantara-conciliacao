@@ -1,0 +1,17 @@
+# Extrato Itaú da conta principal de cobrança. Créditos e débitos juntos; valor sempre positivo.
+source: itau_extrato
+kind: lancamento
+encoding: auto
+delimiter: auto
+strict_extra_columns: false
+on_row_error: quarantine     # linha inválida vai para result.quarantined (nunca some); layout errado ainda rejeita o arquivo
+max_quarantine_ratio: 0.1     # >10% das linhas inválidas = formato mudou: rejeita o arquivo inteiro
+fields:
+  data:     {column: data,      type: date_br}
+  historico: {column: historico, type: text}
+  # Premissa A1: nas liquidações de cobrança, `documento` é o nosso_numero. Vazio em Pix/TED.
+  nosso_numero: {column: documento, type: code, length: 12, required: false}
+  valor:    {column: valor,     type: decimal_br, non_negative: true}
+  sentido:  {column: tipo,      type: enum, values: [C, D]}
+  # CNPJ solto no histórico ("PIX RECEBIDO 11222333000166"). Zero ou 2+ CNPJs distintos => None (+ aviso).
+  cnpj:     {column: historico, type: cnpj_in_text, required: false}

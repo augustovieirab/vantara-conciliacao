@@ -1,0 +1,27 @@
+# Gabarito dourado da etapa 3. Fonte: "Vantara briefing de desenvolvimento e prompts por etapa",
+# seção "Dados: gabarito do data pack" (tabela de 15 créditos). Transcrito, não derivado do motor.
+# `n` é o número do crédito na tabela do briefing; o casamento com o extrato é por (data, valor).
+# DIVERGÊNCIA DECLARADA: onde `status_briefing` existe, o briefing e a regra do autor discordam. `status` é o que
+# esperamos sob a regra do autor ("diferença fora da tolerância nunca é confirmada", incl. pagamento parcial);
+# `status_briefing` é o que o briefing transcrito diz. A divergência é impressa a cada execução e listada em docs/limitacoes.md.
+fonte: briefing-de-desenvolvimento/dados-gabarito
+creditos:
+  - {n: 1,  data: "2026-07-10", valor: "18450.00", status: confirmado,       titulos: ["protheus:NF 104521"]}
+  - {n: 2,  data: "2026-07-10", valor: "3200.00",  status: confirmado,       titulos: ["protheus:NF 104522"]}
+  - {n: 3,  data: "2026-07-13", valor: "9870.00",  status: confirmado,       titulos: ["protheus:NF 104540"]}
+  - {n: 4,  data: "2026-07-14", valor: "47630.50", status: confirmado,       titulos: ["protheus:NF 104533", "protheus:NF 104588"]}
+  - {n: 5,  data: "2026-07-15", valor: "66300.00", status: confirmado,       titulos: ["protheus:NF 104551"]}
+  - {n: 6,  data: "2026-07-16", valor: "62500.00", status: excecao,          titulos: ["protheus:NF 104560"], classe: parcial, saldo_apos: "62500.00", status_briefing: confirmado}
+  - {n: 7,  data: "2026-07-17", valor: "14820.00", status: excecao,          titulos: ["protheus:NF 104571"], classe: desconto}
+  - {n: 8,  data: "2026-07-21", valor: "31250.00", status: confirmado,       titulos: ["protheus:NF 104580"], duplicata_suspeita: ["omie:FAT-2026-0331"]}
+  - {n: 9,  data: "2026-07-22", valor: "7430.00",  status: confirmado,       titulos: ["protheus:NF 104595"]}
+  - {n: 10, data: "2026-07-23", valor: "23358.00", status: confirmado,       titulos: ["protheus:NF 104601"], classe: juros}
+  - {n: 11, data: "2026-07-24", valor: "7100.00",  status: confirmado,       titulos: ["protheus:NF 104552"]}
+  - {n: 12, data: "2026-07-27", valor: "12980.00", status: confirmado,       titulos: ["omie:FAT-2026-0332"]}
+  - {n: 13, data: "2026-07-28", valor: "5670.00",  status: provavel,         titulos: ["omie:FAT-2026-0340"]}
+  - {n: 14, data: "2026-07-29", valor: "3400.00",  status: confirmado,       titulos: ["omie:FAT-2026-0335"]}
+  - {n: 15, data: "2026-07-30", valor: "1850.00",  status: nao_identificado, titulos: []}
+# Totais do briefing (seção "Dados"): 17 títulos = R$ 416.150,50 listados; R$ 70.620,00 realmente devidos.
+totais:
+  listado: "416150.50"
+  devido: "70620.00"

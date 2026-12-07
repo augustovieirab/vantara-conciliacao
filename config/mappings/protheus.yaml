@@ -1,0 +1,19 @@
+# TOTVS Protheus: títulos a receber em aberto (export CSV).
+source: protheus
+kind: titulo
+encoding: auto            # auto = BOM, utf-8 estrito, cp1252; ou fixe, p.ex. cp1252
+delimiter: auto           # auto = escolhe o separador que reproduz estas colunas; ou fixe ";"
+strict_extra_columns: false   # coluna nova no export vira AVISO; true = rejeita o arquivo
+on_row_error: quarantine      # linha inválida vai para result.quarantined (nunca some); layout errado ainda rejeita o arquivo
+max_quarantine_ratio: 0.1     # >10% das linhas inválidas = formato mudou: rejeita o arquivo inteiro
+fields:
+  cliente_nome:  {column: cliente,      type: text}
+  cnpj:          {column: cnpj,         type: cnpj}
+  unidade:       {column: unidade,      type: text}
+  documento:     {column: documento,    type: text}          # "NF 104521", como veio
+  nosso_numero:  {column: nosso_numero, type: code, length: 12}   # texto; 12 dígitos observados (premissa A1)
+  tipo:          {column: tipo,         type: text}
+  emissao:       {column: emissao,      type: date_br}
+  vencimento:    {column: vencimento,   type: date_br}
+  valor:         {column: valor,        type: decimal_br}
+  status_origem: {column: status,       type: text}          # sem interpretação: não é confiável (gabarito 2, item 7)

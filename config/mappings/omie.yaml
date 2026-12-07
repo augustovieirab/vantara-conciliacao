@@ -1,0 +1,15 @@
+# Omie (unidade Norte): títulos a receber. Não traz unidade, tipo, emissão nem nosso_numero.
+source: omie
+kind: titulo
+encoding: auto
+delimiter: auto
+strict_extra_columns: false
+on_row_error: quarantine     # linha inválida vai para result.quarantined (nunca some); layout errado ainda rejeita o arquivo
+max_quarantine_ratio: 0.1     # >10% das linhas inválidas = formato mudou: rejeita o arquivo inteiro
+fields:
+  cliente_nome:  {column: customer_name, type: text}
+  cnpj:          {column: tax_id,        type: cnpj}
+  documento:     {column: invoice_ref,   type: text}
+  vencimento:    {column: due_date,      type: date_iso}
+  valor:         {column: amount,        type: decimal_us}
+  status_origem: {column: paid_flag,     type: text}         # sempre "N" no pacote, mesmo com crédito no banco

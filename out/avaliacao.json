@@ -1,0 +1,169 @@
+{
+ "dourado": {
+  "creditos": 15,
+  "confirmados": 11,
+  "corretos": 11,
+  "falsos_confirmados": 0,
+  "precisao": "1.0000",
+  "taxa_automatica": "0.7333",
+  "taxa_excecao": "0.2667",
+  "cobertura": "1.0000",
+  "fila_por_status": {
+   "provavel": 1,
+   "excecao": 2,
+   "nao_identificado": 1
+  },
+  "valor_total": "315808.50",
+  "valor_automatico": "230968.50"
+ },
+ "adversarial": {
+  "creditos": 11,
+  "confirmados": 5,
+  "corretos": 4,
+  "falsos_confirmados": 1,
+  "precisao": "0.8000",
+  "taxa_automatica": "0.4545",
+  "taxa_excecao": "0.5455",
+  "cobertura": "1.0000",
+  "fila_por_status": {
+   "provavel": 0,
+   "excecao": 4,
+   "nao_identificado": 2
+  },
+  "valor_total": "52000.00",
+  "valor_automatico": "24000.00"
+ },
+ "total": {
+  "creditos": 26,
+  "confirmados": 16,
+  "corretos": 15,
+  "falsos_confirmados": 1,
+  "precisao": "0.9375",
+  "taxa_automatica": "0.6154",
+  "taxa_excecao": "0.3846",
+  "cobertura": "1.0000",
+  "fila_por_status": {
+   "provavel": 1,
+   "excecao": 6,
+   "nao_identificado": 3
+  },
+  "valor_total": "367808.50",
+  "valor_automatico": "254968.50"
+ },
+ "casos": [
+  {
+   "id": "A1",
+   "situacao": "passou",
+   "obtido": "confirmado ['protheus:NF1'] (L3 nome+valor único)",
+   "canal": "nenhum"
+  },
+  {
+   "id": "A2",
+   "situacao": "passou",
+   "obtido": "nao_identificado (—)",
+   "canal": "fila"
+  },
+  {
+   "id": "A3",
+   "situacao": "passou",
+   "obtido": "excecao (L3 nome+valor único)",
+   "canal": "fila"
+  },
+  {
+   "id": "A4",
+   "situacao": "falha conhecida",
+   "obtido": "confirmado ['protheus:NF1'] (L3 nome+valor único)",
+   "canal": "silencioso"
+  },
+  {
+   "id": "B1",
+   "situacao": "passou",
+   "obtido": "excecao (L3b só valor)",
+   "canal": "fila"
+  },
+  {
+   "id": "B2",
+   "situacao": "passou",
+   "obtido": "confirmado ['protheus:NF2'] (L3 nome+valor único)",
+   "canal": "nenhum"
+  },
+  {
+   "id": "B3",
+   "situacao": "passou",
+   "obtido": "confirmado ['protheus:NF1'] (L2 CNPJ+valor)",
+   "canal": "nenhum"
+  },
+  {
+   "id": "B4",
+   "situacao": "passou",
+   "obtido": "excecao (L2 CNPJ+valor)",
+   "canal": "fila"
+  },
+  {
+   "id": "C1",
+   "situacao": "passou",
+   "obtido": "excecao (L4 soma de títulos)",
+   "canal": "fila"
+  },
+  {
+   "id": "C2",
+   "situacao": "passou",
+   "obtido": "confirmado ['protheus:NF1', 'protheus:NF2'] (L4 soma de títulos)",
+   "canal": "nenhum"
+  },
+  {
+   "id": "C3",
+   "situacao": "passou",
+   "obtido": "nao_identificado (—)",
+   "canal": "fila"
+  },
+  {
+   "id": "D1",
+   "situacao": "passou",
+   "obtido": "rejeitado: Fonte 'itau_extrato' (03_extrato_bancario_jul2026.csv): layout inesperado; coluna(s) obrigatória(s) ausente(s)",
+   "canal": "rejeicao"
+  },
+  {
+   "id": "D2",
+   "situacao": "passou",
+   "obtido": "rejeitado: Fonte 'protheus' (01_contas_a_receber_protheus_jul2026.csv): layout inesperado; coluna(s) obrigatória(s) ausen",
+   "canal": "rejeicao"
+  },
+  {
+   "id": "D3",
+   "situacao": "passou",
+   "obtido": "rejeitado: Fonte 'omie' (02_titulos_unidade_norte_omie_jul2026.csv): layout inesperado; coluna(s) obrigatória(s) ausente(",
+   "canal": "rejeicao"
+  },
+  {
+   "id": "D4",
+   "situacao": "passou",
+   "obtido": "idêntico",
+   "canal": "nenhum"
+  },
+  {
+   "id": "E1",
+   "situacao": "passou",
+   "obtido": "1 linha(s) em quarentena",
+   "canal": "quarentena"
+  },
+  {
+   "id": "E2",
+   "situacao": "passou",
+   "obtido": "1 linha(s) em quarentena",
+   "canal": "quarentena"
+  },
+  {
+   "id": "E3",
+   "situacao": "passou",
+   "obtido": "lido corretamente como 3200.00",
+   "canal": "nenhum"
+  },
+  {
+   "id": "E4",
+   "situacao": "passou",
+   "obtido": "rejeitado: Fonte 'omie' (02_titulos_unidade_norte_omie_jul2026.csv): 1 de 5 linhas inválidas (20%) excedem o limite de 10% para quarentena; provável mudança de formato, não exceção pontual; arquivo rejeitado.\n  - linha 4, campo 'valor' (coluna 'amount'): valor ambíguo: c",
+   "canal": "rejeicao"
+  }
+ ]
+}

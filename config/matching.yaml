@@ -1,0 +1,53 @@
+# Motor de casamento. Tudo que é política ou premissa fica aqui, não no código.
+
+tolerance:
+  approved: true          # PREMISSA DE TRABALHO até o Controller responder (briefing). false = diferença nunca vira "confirmado"
+  min_pct: "-0.05"        # diferença mínima aceita como desconto (inclusive)
+  max_pct: "0.02"         # diferença máxima aceita como juros/multa (inclusive)
+
+partial:
+  max_ratio: "0.90"       # crédito <= 90% do saldo e com nosso_numero = pagamento parcial. Entre 90% e 95% é "fora da tolerância" (exceção)
+  # false (padrão, política do autor): pagamento parcial NUNCA é confirmado; vai para exceção e um humano decide.
+  # true: confirma parcial só com nosso_numero (era o gabarito do briefing). Só ligar se o Controller autorizar por escrito.
+  confirm_with_nosso_numero: false
+
+policy:
+  auto_confirm_classes: [juros]   # desconto NÃO está aqui: conceder desconto é decisão humana
+
+subset:
+  max_titles: 4           # tamanho máximo do conjunto de títulos para a soma
+  max_candidates: 20      # acima disso a soma de subconjuntos não é tentada (custo combinatório)
+
+names:
+  min_score: "0.75"       # fração dos tokens do pagador que casam por prefixo com tokens do cadastro
+  min_tokens: 2
+  stopwords: [DE, DA, DO, DAS, DOS, E]
+  legal_suffixes: [LTDA, ME, EPP, SA, EIRELI, SS, MEI]
+  historico_prefixes:     # texto de meio de pagamento que precede o nome do pagador no extrato
+    - "TED RECEBIDA CNPJ"
+    - "TED RECEBIDA"
+    - "PIX RECEBIDO"
+    - "DEPOSITO NAO IDENTIFICADO"
+    - "LIQUIDACAO COBRANCA SIMPLES"
+
+confidence:               # confiança associada à regra (não é probabilidade calibrada)
+  l1_exact: "0.99"
+  l1_parcial: "0.90"
+  l2_cnpj: "0.95"
+  l3_name: "0.85"
+  l4_subset: "0.85"
+  l5_juros_cnpj: "0.85"
+  l5_juros_name: "0.60"
+  l5_desconto: "0.60"
+  l3b_value_only: "0.50"
+  ambiguous: "0.30"
+  none: "0.00"
+
+# Camada de LLM: só para o resíduo (não identificado, ou ambiguidade de valor igual). Provedor, modelo, URL e chave
+# vêm de VARIÁVEIS DE AMBIENTE (ver docs); nada disso fica neste arquivo. --no-llm desliga a camada.
+llm:
+  min_confidence: "0.80"    # confiança autodeclarada abaixo disto: descarta e mantém na fila
+  max_candidates: 5         # mais candidatos que isto: não consulta
+  max_calls: 50             # teto de chamadas por execução
+  accept_status: provavel   # provavel (padrão) | confirmado (só se o valor for exato; a diferença nunca confirma)
+  confidence_cap: "0.70"    # a confiança registrada no resultado nunca passa disto
